@@ -142,14 +142,20 @@ static inline int calfon_printf(const char *fmt, ...) {
 /* ------------------------------------------------------------------------- */
 /* 3. Inline Jupyter MIME display protocol helpers                           */
 /* ------------------------------------------------------------------------- */
-static int _calfon_tmp_seq = 0;
+static inline unsigned long long calfon_unique_id(void) {
+    /* crater_wall_time_sec() uses Win32 QPC on Windows and CLOCK_MONOTONIC on POSIX */
+    unsigned long long ns = (unsigned long long)(crater_wall_time_sec() * 1e9);
+    static unsigned long long _seq = 0ULL;
+    return (ns << 8) ^ (++_seq);
+}
 
 static inline void calfon_make_tmp_path(char *buf, size_t sz, const char *kind, const char *ext) {
+    unsigned long long uid = calfon_unique_id();
     const char *dir = getenv("CALFON_TMP_DIR");
     if (dir && dir[0]) {
-        snprintf(buf, sz, "%s/calfon_tmp_%s_%d.%s", dir, kind, ++_calfon_tmp_seq, ext);
+        snprintf(buf, sz, "%s/calfon_tmp_%s_%llx.%s", dir, kind, uid, ext);
     } else {
-        snprintf(buf, sz, "calfon_tmp_%s_%d.%s", kind, ++_calfon_tmp_seq, ext);
+        snprintf(buf, sz, "calfon_tmp_%s_%llx.%s", kind, uid, ext);
     }
 }
 
