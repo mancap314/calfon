@@ -1,0 +1,23 @@
+# Calfon local build & environment caches
+.calfon/
+.pixi/
+pixi.lock
+
+# Jupyter & Python
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+*.pyo
+
+# Build artifacts & temporary plot outputs
+build/
+*.o
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+*.lib
+*.exe
+*.crtr
+calfon_tmp_*
