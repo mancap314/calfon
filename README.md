@@ -1,6 +1,11 @@
-# Calfon
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+    <img alt="Calfon — C11 Machine Learning Notebooks" src="docs/logo.svg" width="420">
+  </picture>
+</p>
 
-<p align="left">
+<p align="center">
   <img src="https://img.shields.io/badge/Standard-C11-00599C?style=flat&logo=c&logoColor=white" alt="Standard: C11">
   <img src="https://img.shields.io/badge/Platforms-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey?style=flat" alt="Platforms: Linux | macOS | Windows">
   <img src="https://img.shields.io/badge/Kernel-LLVM%20clang--repl%20JIT-16a34a?style=flat" alt="Kernel: LLVM clang-repl JIT">

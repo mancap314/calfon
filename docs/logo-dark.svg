@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 112" width="420" height="112" role="img" aria-label="Calfon — C11 Machine Learning Notebooks">
+  <defs>
+    <linearGradient id="cHexMainDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#659AD2"/>
+      <stop offset="50%" stop-color="#00599C"/>
+      <stop offset="100%" stop-color="#004482"/>
+    </linearGradient>
+    <linearGradient id="cHexFacetDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00599C" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#003668" stop-opacity="0.75"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Iconic C-language hexagon badge -->
+  <g transform="translate(12, 8)">
+    <polygon points="48,2 90,26 90,74 48,98 6,74 6,26" fill="url(#cHexMainDark)"/>
+    <polygon points="48,50 90,26 90,74 48,98" fill="url(#cHexFacetDark)"/>
+    <polygon points="48,50 90,74 48,98 6,74" fill="#004482" fill-opacity="0.35"/>
+
+    <!-- Bold white "C" ring with open right mouth -->
+    <path d="M 67.5,35.5 A 24,24 0 1,0 67.5,64.5"
+          fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+
+    <!-- Three ascending bars + ML trendline inside the C (crunch + crater + cyplot) -->
+    <rect x="44" y="54" width="6" height="11" rx="2" fill="#FFFFFF" fill-opacity="0.88"/>
+    <rect x="54" y="47" width="6" height="18" rx="2" fill="#FFFFFF" fill-opacity="0.94"/>
+    <rect x="64" y="39" width="6" height="26" rx="2" fill="#FFFFFF"/>
+
+    <!-- Minimalist ML trend arc & node -->
+    <path d="M 46,49 Q 57,45 67,34" fill="none" stroke="#93C5FD" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="67" cy="34" r="3.4" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Wordmark (dark background) -->
+  <text x="122" y="64"
+        font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        font-size="48" font-weight="800" letter-spacing="-1.2" fill="#F8FAFC">
+    cal<tspan fill="#659AD2">fon</tspan>
+  </text>
+  <text x="124" y="88"
+        font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        font-size="13.5" font-weight="600" letter-spacing="1.6" fill="#94A3B8">
+    C11 MACHINE LEARNING NOTEBOOKS
+  </text>
+</svg>
