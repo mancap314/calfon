@@ -10,7 +10,10 @@ Usage in Google Colab or any Python Jupyter notebook:
     printf("Hello from C11!\\n");
 
 Options:
-    %%calfon                Run in persistent clang-repl C11 JIT session
+    %calfon_mode on         Treat all subsequent cells as C11 (no %%calfon needed!)
+    %calfon_mode off        Return to normal Python mode
+    %%py                    Run a Python cell while %calfon_mode on is active
+    %%calfon                Run a single cell in persistent clang-repl C11 JIT
     %%calfon --compile      Compile & run as a standalone -O2 C11 binary
     %%calfon --save out.c   Save cell source to out.c
     %calfon_reset           Reset the live C11 JIT session
@@ -57,7 +60,26 @@ class CalfonMagics(Magics):
         self._exec_seq = 0
         self._cc_headers: List[str] = []
         self._cc_history: List[str] = []
+        self._calfon_mode = False
+        self._transformer = self._transform_lines
         self._ensure_started()
+
+    def _transform_lines(self, lines: List[str]) -> List[str]:
+        """When %calfon_mode on is active, treat non-magic cells as %%calfon C11."""
+        if not self._calfon_mode or not lines:
+            return lines
+        first_non_empty = ""
+        for ln in lines:
+            s = ln.strip()
+            if s:
+                first_non_empty = s
+                break
+        if not first_non_empty:
+            return lines
+        # Let line/cell magics (%, %%) and shell escapes (!) pass through untouched
+        if first_non_empty.startswith(("%", "!")):
+            return lines
+        return ["%%calfon\n"] + lines
 
     def _ensure_started(self) -> None:
         engine_pref = os.environ.get("CALFON_KERNEL_ENGINE", "auto").lower()
@@ -216,6 +238,33 @@ class CalfonMagics(Magics):
                     if cell_body:
                         self._cc_history.append("\n".join(cell_body))
             return run.returncode == 0, stdout, run.stderr
+
+    @line_magic
+    def calfon_mode(self, line: str = "") -> None:
+        """Toggle automatic C11 mode: `%calfon_mode on` or `%calfon_mode off`."""
+        arg = line.strip().lower()
+        if arg in ("", "on", "1", "true"):
+            self._calfon_mode = True
+            if self._transformer not in self.shell.input_transformers_cleanup:
+                self.shell.input_transformers_cleanup.insert(0, self._transformer)
+            print("[calfon] C11 mode ON — write pure C11 cells directly (use %%py for Python cells, or %calfon_mode off).")
+        elif arg in ("off", "0", "false"):
+            self._calfon_mode = False
+            if self._transformer in self.shell.input_transformers_cleanup:
+                self.shell.input_transformers_cleanup.remove(self._transformer)
+            print("[calfon] C11 mode OFF — back to Python cells (use %%calfon for C11 cells).")
+        else:
+            print("[calfon] Usage: %calfon_mode on | off", file=sys.stderr)
+
+    @cell_magic
+    def py(self, line: str, cell: str) -> None:
+        """Execute a Python cell in the live notebook namespace while %calfon_mode on is active."""
+        prev = self._calfon_mode
+        self._calfon_mode = False
+        try:
+            self.shell.run_cell(cell)
+        finally:
+            self._calfon_mode = prev
 
     @line_magic
     def calfon_reset(self, line: str = "") -> None:

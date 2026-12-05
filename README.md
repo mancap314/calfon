@@ -57,9 +57,10 @@ Click [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg
 ```python
 !curl -fsSL https://raw.githubusercontent.com/mancap314/calfon/main/scripts/colab_setup.sh | bash
 %load_ext calfon_magic
+%calfon_mode on
 ```
 
-Then prefix any C11 cell with `%%calfon` (supports `--compile`, `--save file.c`, and `%calfon_reset`).
+Every subsequent cell runs directly as pure C11 (no `%%calfon` prefix needed; use `%%py` for Python cells, `%%calfon --save file.c` to export, or `%calfon_reset` to reset).
 
 In the JupyterLab launcher, select **Calfon (C11)**. Start any notebook with a single include:
 
