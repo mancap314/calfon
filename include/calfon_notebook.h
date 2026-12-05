@@ -98,16 +98,14 @@ static inline CyDataFrame *_calfon_bind_cydf(CyDataFrame *d) { return d->bind(d)
 /* 2. High-resolution wall-clock timing & benchmark macros                   */
 /* ------------------------------------------------------------------------- */
 static inline double calfon_now_ms(void) {
-#if defined(CLOCK_MONOTONIC)
-    struct timespec ts;
-    clock_gettime(CLOCK_MONOTONIC, &ts);
-    return (double)ts.tv_sec * 1000.0 + (double)ts.tv_nsec / 1e6;
-#else
-    return (double)clock() * 1000.0 / (double)CLOCKS_PER_SEC;
-#endif
+    return crater_wall_time_sec() * 1000.0;
 }
 
+#if defined(CALFON_INTERACTIVE)
+double _calfon_bench_t0 = 0.0;
+#else
 static double _calfon_bench_t0 = 0.0;
+#endif
 #define CALFON_BENCH_START(tag)                                                \
     do {                                                                       \
         (void)#tag;                                                            \

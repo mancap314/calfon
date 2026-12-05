@@ -6,6 +6,7 @@
 </p>
 
 <p align="center">
+  <a href="https://colab.research.google.com/github/mancap314/calfon/blob/main/notebooks/colab_quickstart.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"></a>
   <img src="https://img.shields.io/badge/Standard-C11-00599C?style=flat&logo=c&logoColor=white" alt="Standard: C11">
   <img src="https://img.shields.io/badge/Platforms-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey?style=flat" alt="Platforms: Linux | macOS | Windows">
   <img src="https://img.shields.io/badge/Kernel-LLVM%20clang--repl%20JIT-16a34a?style=flat" alt="Kernel: LLVM clang-repl JIT">
@@ -48,6 +49,17 @@ cd calfon
 .\scripts\setup.ps1
 pixi run lab
 ```
+
+**Google Colab (zero local install):**
+
+Click [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mancap314/calfon/blob/main/notebooks/colab_quickstart.ipynb), or run this in Cell 1 of any Colab notebook:
+
+```python
+!curl -fsSL https://raw.githubusercontent.com/mancap314/calfon/main/scripts/colab_setup.sh | bash
+%load_ext calfon_magic
+```
+
+Then prefix any C11 cell with `%%calfon` (supports `--compile`, `--save file.c`, and `%calfon_reset`).
 
 In the JupyterLab launcher, select **Calfon (C11)**. Start any notebook with a single include:
 
@@ -134,6 +146,7 @@ calfon_show_plot(p, 680, 380);
 | [notebooks/02_data_wrangling_crunch.ipynb](notebooks/02_data_wrangling_crunch.ipynb) | Chained verbs, `->save()` / `$(...)`, grouped window functions, 500k-row benchmark |
 | [notebooks/03_scientific_plotting_cyplot.ipynb](notebooks/03_scientific_plotting_cyplot.ipynb) | Scatter + LOESS, faceted histograms, violin/box plots, vector SVG, 10k-point 2D KDE |
 | [notebooks/04_end_to_end_ml_workflow.ipynb](notebooks/04_end_to_end_ml_workflow.ipynb) | Full churn pipeline: feature engineering, split & scale, LogisticRegression vs RandomForest vs HistGBDT, plots, `.crtr` binary export |
+| [notebooks/colab_quickstart.ipynb](notebooks/colab_quickstart.ipynb) | Google Colab quickstart using `%%calfon` magic (zero local install) |
 
 Run and verify all four notebooks headlessly:
 
@@ -184,10 +197,12 @@ calfon/
 ├── include/calfon_notebook.h   # one-line notebook prelude & display helpers
 ├── kernel/
 │   ├── calfon_kernel.py        # Calfon (C11) Jupyter kernel (clang-repl JIT + cc fallback)
+│   ├── calfon_magic.py         # %%calfon IPython / Google Colab magic extension
 │   └── install_kernel.py       # kernelspec installer
-├── notebooks/                  # four progressive example notebooks
+├── notebooks/                  # example notebooks + Google Colab quickstart
 ├── scripts/
 │   ├── setup.sh / setup.ps1    # one-command bootstrap (Linux, macOS, Windows)
+│   ├── colab_setup.sh          # Google Colab one-cell bootstrap
 │   ├── build_libs.sh / .ps1    # clone & compile crunch, crater, and cyplot
 │   └── verify_notebooks.py     # headless nbconvert test runner
 ├── pixi.toml                   # cross-platform environment & tasks

@@ -12,7 +12,7 @@ from pathlib import Path
 def main() -> int:
     repo_root = Path(__file__).resolve().parent.parent
     nb_dir = repo_root / "notebooks"
-    notebooks = sorted(nb_dir.glob("*.ipynb"))
+    notebooks = [nb for nb in sorted(nb_dir.glob("*.ipynb")) if not nb.name.startswith("colab_")]
     if not notebooks:
         print("[calfon] No notebooks found in notebooks/", file=sys.stderr)
         return 1
